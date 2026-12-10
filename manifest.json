@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Preprint Updater",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Detects preprints that have been published and migrates notes, tags and collections to the published version.",
   "icons": {
     "48": "icons/icon.svg",
