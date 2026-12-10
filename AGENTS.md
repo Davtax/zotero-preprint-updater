@@ -107,7 +107,7 @@ PLAN.md                  Roadmap and status. Update it when you finish a task.
 
 ## Unit tests (mandatory)
 
-- Run them with `npm test` (`node --test tests/`). They use Node's built-in runner, with no dependencies
+- Run them with `npm test` (`node --test "tests/*.test.js"`). They use Node's built-in runner, with no dependencies
   and **no network access**. `npm run build` runs them and refuses to build if any fail.
 - `tests/helpers/load.js` loads `src/*.js` into a VM with a stubbed `Zotero` global. HTTP is
   answered by `routes: [{ match: /regex/, method?, reply: { status, body, headers } }]`. Prefs

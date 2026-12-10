@@ -110,7 +110,7 @@ function buildXpi(root = ROOT, outFile = XPI) {
 
 if (require.main === module) {
   if (!process.argv.includes("--skip-tests")) {
-    const r = spawnSync(process.execPath, ["--test", "tests/"], { cwd: ROOT, stdio: "inherit" });
+    const r = spawnSync(process.execPath, ["--test", "tests/*.test.js"], { cwd: ROOT, stdio: "inherit" });
     if (r.status !== 0) {
       console.error("Unit tests failed - not building.");
       process.exit(1);
