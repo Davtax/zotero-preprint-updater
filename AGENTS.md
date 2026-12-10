@@ -73,8 +73,10 @@ tests/                   Unit tests (node --test), see below
 locale/<lang>/preprint-updater.ftl
                          Fluent strings for ALL user-visible text (en-US, de). Zotero registers
                          locale/ automatically. Message ids start with "ppu-"
-scripts/build.ps1        Zips the plugin into build/preprint-updater.xpi
-scripts/release.ps1      Builds, writes build/update.json and publishes a GitHub release (see Releases)
+scripts/build.js         Runs the tests, then zips the plugin into build/preprint-updater.xpi (any OS)
+scripts/update-json.js   Writes build/update.json (version, download link, SHA-256) for a release
+scripts/release.js       Sets the version, commits, tags v<version> and pushes (see Releases)
+.github/workflows/ci.yml Tests + build on Linux/macOS/Windows; publishes the release on a v* tag
 PLAN.md                  Roadmap and status. Update it when you finish a task.
 ```
 
@@ -106,7 +108,7 @@ PLAN.md                  Roadmap and status. Update it when you finish a task.
 ## Unit tests (mandatory)
 
 - Run them with `npm test` (`node --test tests/`). They use Node's built-in runner, with no dependencies
-  and **no network access**. `scripts/build.ps1` runs them and refuses to build if any fail.
+  and **no network access**. `npm run build` runs them and refuses to build if any fail.
 - `tests/helpers/load.js` loads `src/*.js` into a VM with a stubbed `Zotero` global. HTTP is
   answered by `routes: [{ match: /regex/, method?, reply: { status, body, headers } }]`. Prefs
   are passed as `prefs: { name: value }` (without the `extensions.preprint-updater.` prefix).
@@ -139,7 +141,7 @@ PLAN.md                  Roadmap and status. Update it when you finish a task.
   `openDialog` returns. Never stop the user from closing the window. `scripts/lookup-harness.js` runs the lookup pipeline against the **live** APIs; use it only manually.
 
 ## How to test
-1. Build: `pwsh scripts/build.ps1` → `build/preprint-updater.xpi`.
+1. Build: `npm run build` (Node only, works on Windows, macOS and Linux) → `build/preprint-updater.xpi`.
 2. In Zotero 7: Tools → Plugins → gear → *Install Plugin From File…*.
 3. For development, put a proxy file in the profile's `extensions/` folder: a file named
    `preprint-updater@local` whose content is the absolute path of this repo. Then start Zotero
@@ -152,10 +154,14 @@ PLAN.md                  Roadmap and status. Update it when you finish a task.
 - Repo: https://github.com/Davtax/zotero-preprint-updater (public: Zotero must reach `update.json`
   without a login). `update_url` in `manifest.json` points to
   `releases/latest/download/update.json`, so every release must attach its own `update.json`.
-- To release: bump `version` in **both** `manifest.json` and `package.json` (`tests/manifest.test.js`
-  checks they match), commit, then `pwsh scripts/release.ps1`. It refuses a dirty tree or an
-  existing tag, runs the tests, tags `v<version>`, pushes and creates the release with the `.xpi`
-  and `update.json` (SHA-256 hash included).
+- To release: `npm run release -- 0.2.0` on a clean `main`. It sets the version in `manifest.json`
+  and `package.json`, commits, tags `v0.2.0` and pushes. The CI workflow then tests and builds on
+  Linux, macOS and Windows, checks that the tag matches the manifest, and creates the GitHub
+  release with the `.xpi` and `update.json`. Don't create releases by hand.
+- The build is reproducible (sorted entries, fixed timestamps) and `.gitattributes` forces LF, so
+  every OS produces the same `.xpi`.
+- Build tooling is plain Node with no npm dependencies, so it runs on every OS. Don't add
+  PowerShell- or shell-only build steps.
 - Never change the plugin id (`preprint-updater@local`) or the repo name: installed copies would
   stop receiving updates.
 

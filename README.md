@@ -15,7 +15,11 @@ check fetches the published PDF and removes the tag.
 [latest release](https://github.com/Davtax/zotero-preprint-updater/releases/latest), then in Zotero go
 to Tools → Plugins → gear → *Install Plugin From File…*. Zotero updates it automatically after that.
 
-**Build:** `pwsh scripts/build.ps1`, then in Zotero go to Tools → Plugins → *Install Plugin From File*
-and choose `build/preprint-updater.xpi`.
+Works with Zotero 7 or later on Windows, macOS and Linux.
+
+**Build:** `npm run build` (needs only Node.js, on any OS), then install `build/preprint-updater.xpi`
+as above. **Release:** `npm run release -- <version>`; GitHub Actions builds and publishes it.
 
 See [PLAN.md](PLAN.md) for the roadmap and [AGENTS.md](AGENTS.md) for developer/agent instructions.
+
+Licensed under the [MIT License](LICENSE).

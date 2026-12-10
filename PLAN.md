@@ -35,5 +35,7 @@
       parallel hosts with per-host limiters, persistent cache with `recheckDays`
 - [x] Optional API key/email prefs: `openalexApiKey`, `s2ApiKey`, `crossrefMailto`
 - [x] Settings pane: copy toggles, old-item action, PDF/browser, recheck days, sources, keys, clear cache
-- [x] Unit tests (88, offline) run by the build
-- [x] Release on GitHub with `update.json` for auto-updates (`scripts/release.ps1`)
+- [x] Unit tests (94, offline) run by the build
+- [x] Release on GitHub with `update.json` for auto-updates
+- [x] CI (GitHub Actions): tests + build on Linux/macOS/Windows, release on `v*` tags
+- [x] Cross-platform build tooling in Node (no PowerShell); MIT license

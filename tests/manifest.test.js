@@ -8,7 +8,7 @@ const root = path.join(__dirname, "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 
-test("manifest and package.json versions match (scripts/release.ps1 relies on it)", () => {
+test("manifest and package.json versions match (scripts/release.js and the CI rely on it)", () => {
     assert.strictEqual(manifest.version, pkg.version);
 });
 
