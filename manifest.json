@@ -1,0 +1,18 @@
+{
+  "manifest_version": 2,
+  "name": "Preprint Updater",
+  "version": "0.1.0",
+  "description": "Detects preprints that have been published and migrates notes, tags and collections to the published version.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "preprint-updater@local",
+      "update_url": "https://github.com/Davtax/zotero-preprint-updater/releases/latest/download/update.json",
+      "strict_min_version": "6.999",
+      "strict_max_version": "10.*"
+    }
+  }
+}

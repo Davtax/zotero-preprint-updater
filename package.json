@@ -1,0 +1,10 @@
+{
+  "name": "preprint-updater",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zotero plugin: detect published versions of preprints",
+  "scripts": {
+    "test": "node --test tests/",
+    "build": "pwsh scripts/build.ps1"
+  }
+}

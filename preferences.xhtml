@@ -1,0 +1,72 @@
+<linkset>
+  <html:link rel="localization" href="preprint-updater.ftl"/>
+</linkset>
+<vbox id="pu-prefs" onload="Zotero.PreprintUpdater?.Prefs.init(window)">
+  <groupbox>
+    <label><html:h2 data-l10n-id="ppu-prefs-found-heading"/></label>
+    <label data-l10n-id="ppu-prefs-copy-intro"/>
+    <checkbox data-l10n-id="ppu-prefs-copy-collections" preference="extensions.preprint-updater.copyCollections"/>
+    <checkbox data-l10n-id="ppu-prefs-copy-tags" preference="extensions.preprint-updater.copyTags"/>
+    <checkbox data-l10n-id="ppu-prefs-copy-notes" preference="extensions.preprint-updater.copyNotes"/>
+    <checkbox data-l10n-id="ppu-prefs-copy-related" preference="extensions.preprint-updater.copyRelated"/>
+    <label data-l10n-id="ppu-prefs-old-intro"/>
+    <radiogroup preference="extensions.preprint-updater.oldItemAction">
+      <radio value="unannotated" data-l10n-id="ppu-prefs-old-unannotated"/>
+      <radio value="always" data-l10n-id="ppu-prefs-old-always"/>
+      <radio value="never" data-l10n-id="ppu-prefs-old-never"/>
+    </radiogroup>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2 data-l10n-id="ppu-prefs-pdf-heading"/></label>
+    <checkbox data-l10n-id="ppu-prefs-find-pdf" preference="extensions.preprint-updater.findPDF"/>
+    <checkbox data-l10n-id="ppu-prefs-open-browser" preference="extensions.preprint-updater.openInBrowser"/>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2 data-l10n-id="ppu-prefs-check-heading"/></label>
+    <checkbox data-l10n-id="ppu-prefs-check-no-doi" preference="extensions.preprint-updater.checkJournalWithoutDOI"/>
+    <hbox align="center">
+      <label data-l10n-id="ppu-prefs-recheck-before"/>
+      <html:input type="number" min="0" max="365" style="width: 5em"
+                  preference="extensions.preprint-updater.recheckDays"/>
+      <label data-l10n-id="ppu-prefs-recheck-after"/>
+    </hbox>
+    <hbox align="center">
+      <button id="pu-clear-cache" data-l10n-id="ppu-prefs-clear-cache"/>
+      <label id="pu-cache-status"/>
+    </hbox>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2 data-l10n-id="ppu-prefs-sources-heading"/></label>
+    <checkbox data-l10n-id="ppu-prefs-use-openalex" preference="extensions.preprint-updater.useOpenAlex"/>
+    <checkbox data-l10n-id="ppu-prefs-use-arxiv" preference="extensions.preprint-updater.useArxiv"/>
+    <checkbox data-l10n-id="ppu-prefs-use-biorxiv" preference="extensions.preprint-updater.useBiorxiv"/>
+    <checkbox data-l10n-id="ppu-prefs-use-crossref" preference="extensions.preprint-updater.useCrossref"/>
+    <checkbox data-l10n-id="ppu-prefs-use-semantic-scholar" preference="extensions.preprint-updater.useSemanticScholar"/>
+    <checkbox data-l10n-id="ppu-prefs-use-title-search" preference="extensions.preprint-updater.useTitleSearch"/>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2 data-l10n-id="ppu-prefs-access-heading"/></label>
+    <description data-l10n-id="ppu-prefs-access-note"/>
+    <hbox align="center">
+      <label data-l10n-id="ppu-prefs-mailto" style="width: 18em"/>
+      <html:input type="email" style="flex: 1" preference="extensions.preprint-updater.crossrefMailto"/>
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="ppu-prefs-openalex-key" style="width: 18em"/>
+      <html:input type="password" style="flex: 1" preference="extensions.preprint-updater.openalexApiKey"/>
+    </hbox>
+    <hbox align="center">
+      <label data-l10n-id="ppu-prefs-s2-key" style="width: 18em"/>
+      <html:input type="password" style="flex: 1" preference="extensions.preprint-updater.s2ApiKey"/>
+    </hbox>
+    <description>
+      <html:span data-l10n-id="ppu-prefs-free-keys"/>
+      <html:a class="pu-link" href="https://openalex.org/settings/api">openalex.org/settings/api</html:a>
+      · <html:a class="pu-link" href="https://www.semanticscholar.org/product/api#api-key-form">semanticscholar.org/product/api</html:a>
+    </description>
+  </groupbox>
+</vbox>

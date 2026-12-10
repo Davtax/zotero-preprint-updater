@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="chrome://global/skin/global.css" type="text/css"?>
+<?xml-stylesheet href="chrome://preprint-updater/content/results.css" type="text/css"?>
+<window xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+        xmlns:html="http://www.w3.org/1999/xhtml"
+        id="pu-results-window"
+        data-l10n-id="ppu-results-window"
+        width="980" height="600"
+        persist="width height screenX screenY">
+  <linkset>
+    <html:link rel="localization" href="preprint-updater.ftl"/>
+  </linkset>
+  <script src="chrome://preprint-updater/content/results.js"/>
+
+  <vbox flex="1" class="pu-root">
+    <html:p id="pu-summary" class="pu-summary"/>
+
+    <hbox align="center" class="pu-bulk">
+      <label data-l10n-id="ppu-results-set-all"/>
+      <html:select id="pu-set-all"/>
+      <spacer flex="1"/>
+      <label id="pu-counts"/>
+    </hbox>
+
+    <html:div class="pu-table-wrap" flex="1">
+      <html:table id="pu-table">
+        <html:thead>
+          <html:tr>
+            <html:th data-l10n-id="ppu-results-col-preprint"/>
+            <html:th data-l10n-id="ppu-results-col-published"/>
+            <html:th data-l10n-id="ppu-results-col-source"/>
+            <html:th data-l10n-id="ppu-results-col-action"/>
+            <html:th data-l10n-id="ppu-results-col-status"/>
+          </html:tr>
+        </html:thead>
+        <html:tbody id="pu-rows"/>
+      </html:table>
+    </html:div>
+
+    <html:p id="pu-busy" class="pu-note" hidden="hidden"/>
+
+    <hbox class="pu-buttons">
+      <spacer flex="1"/>
+      <button id="pu-cancel" data-l10n-id="ppu-results-cancel"/>
+      <button id="pu-apply" data-l10n-id="ppu-results-apply" default="true"/>
+    </hbox>
+  </vbox>
+</window>
