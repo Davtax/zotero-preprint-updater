@@ -1,4 +1,4 @@
-# Plan — Preprint Updater for Zotero 7
+# Plan — Preprint Updater for Zotero 7–10
 
 ## Phase 1 — MVP (scaffolded)
 - [x] Plugin skeleton: manifest, bootstrap, prefs, build script
@@ -19,8 +19,8 @@
 - [x] Remember items the user dismissed ("not the same paper") so they aren't suggested again
 - [ ] Auto-check option in the settings pane
 - [ ] Optional background check on startup / weekly, reported in a non-blocking notification
-- [x] All UI text in Fluent (`locale/en-US`, `locale/de`), checked by `tests/l10n.test.js`
-- [ ] More languages (e.g. es, fr): copy `locale/en-US/preprint-updater.ftl` and translate
+- [x] All UI text in Fluent (`locale/en-US`, `locale/de`, `locale/es-ES`), checked by `tests/l10n.test.js`
+- [x] More languages (e.g. fr): copy `locale/en-US/preprint-updater.ftl` and translate
 
 ## Phase 3 — Robustness
 - [ ] Group library support (check write permissions)

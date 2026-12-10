@@ -1,7 +1,7 @@
 # AGENTS.md — Instructions for AI coding agents
 
 ## Project goal
-**Preprint Updater** is a Zotero 7 plugin. It finds preprints in the user's library (and journal
+**Preprint Updater** is a Zotero plugin (Zotero 7–10). It finds preprints in the user's library (and journal
 articles with no DOI) that have since been published. For each match it offers to:
 1. **First search the library for the published DOI** (`Migrate.findExistingByDOI`). If it's
    already there, merge the preprint into that item: add (never replace) collections, tags,
@@ -38,7 +38,7 @@ can't be transferred to a different PDF, so in that case the preprint is kept an
 `trashOld = true` always trashes it.
 
 ## Tech stack and constraints
-- Zotero 7 **bootstrapped plugin** (`manifest.json` + `bootstrap.js`). No legacy XUL overlays.
+- Zotero **bootstrapped plugin** (`manifest.json` + `bootstrap.js`). No legacy XUL overlays.
 - Must support **Zotero 7 through 10** (`strict_max_version: "10.*"` in manifest). Use only
   stable public APIs (`Zotero.Items`, `Zotero.Translate.Search`, `Zotero.HTTP`, `Zotero.Prefs`,
   `Zotero.getMainWindows`). Guard optional or newer APIs with feature checks, e.g.
@@ -142,7 +142,7 @@ PLAN.md                  Roadmap and status. Update it when you finish a task.
 
 ## How to test
 1. Build: `npm run build` (Node only, works on Windows, macOS and Linux) → `build/preprint-updater.xpi`.
-2. In Zotero 7: Tools → Plugins → gear → *Install Plugin From File…*.
+2. In Zotero (7–10): Tools → Plugins → gear → *Install Plugin From File…*.
 3. For development, put a proxy file in the profile's `extensions/` folder: a file named
    `preprint-updater@local` whose content is the absolute path of this repo. Then start Zotero
    with `-purgecaches -ZoteroDebugText -jsconsole`.
@@ -168,7 +168,7 @@ PLAN.md                  Roadmap and status. Update it when you finish a task.
 ## Localization (Fluent)
 
 - Never hard-code user-visible text. Add a `ppu-…` message to **every** locale file
-  (`locale/en-US` and `locale/de`) and use it:
+  (`locale/en-US`, `locale/de` and `locale/es-ES`) and use it:
   - in JS: `PreprintUpdater.str("ppu-id", { args })` (sync `Localization`, falls back to the id);
   - in markup: `data-l10n-id="ppu-id"`, with `.label` / `.value` / `.title` attributes for XUL;
   - for dynamic text in windows: `document.l10n.setAttributes(el, "ppu-id", args)`.
@@ -185,6 +185,6 @@ missing pref behaves like the default.
 
 ## Definition of done for a task
 - `npm test` passes, and tests were added or updated for the change.
-- Works in Zotero 7 without errors in the Error Console.
+- Works in Zotero 7–10 without errors in the Error Console.
 - Never modifies or deletes existing notes or attachments.
 - PLAN.md checkbox updated.
