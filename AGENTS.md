@@ -75,7 +75,9 @@ locale/<lang>/preprint-updater.ftl
                          locale/ automatically. Message ids start with "ppu-"
 scripts/build.js         Runs the tests, then zips the plugin into build/preprint-updater.xpi (any OS)
 scripts/update-json.js   Writes build/update.json (version, download link, SHA-256) for a release
-scripts/release.js       Sets the version, commits, tags v<version> and pushes (see Releases)
+scripts/release.js       Sets the version, dates the changelog, commits, tags v<version> and pushes
+scripts/release-notes.js Prints one version's CHANGELOG.md section (the GitHub release notes)
+CHANGELOG.md             User-facing changes per version; new entries go under "Unreleased"
 .github/workflows/ci.yml Tests + build on Linux/macOS/Windows; publishes the release on a v* tag
 PLAN.md                  Roadmap and status. Update it when you finish a task.
 ```
@@ -158,6 +160,12 @@ PLAN.md                  Roadmap and status. Update it when you finish a task.
   and `package.json`, commits, tags `v0.2.0` and pushes. The CI workflow then tests and builds on
   Linux, macOS and Windows, checks that the tag matches the manifest, and creates the GitHub
   release with the `.xpi` and `update.json`. Don't create releases by hand.
+- **Release notes = that version's section of `CHANGELOG.md`** (user request: a list of the
+  changes, not just GitHub's "Full Changelog" link). With every user-visible change, add a line
+  under `## [Unreleased]` (Added / Changed / Fixed), written for users. `npm run release -- x.y.z`
+  renames it to `## [x.y.z] - <date>` and refuses to release if it is empty. CI passes the section
+  to `gh release create --notes-file` (`scripts/release-notes.js`; it falls back to the commit
+  subjects since the previous tag if the section is missing).
 - The build is reproducible (sorted entries, fixed timestamps) and `.gitattributes` forces LF, so
   every OS produces the same `.xpi`.
 - Build tooling is plain Node with no npm dependencies, so it runs on every OS. Don't add

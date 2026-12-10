@@ -36,6 +36,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # tags and history, for the release notes fallback
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -45,9 +47,11 @@ jobs:
           test "${GITHUB_REF_NAME}" = "v${version}" || { echo "Tag ${GITHUB_REF_NAME} != v${version}"; exit 1; }
       - run: npm run build
       - run: node scripts/update-json.js
+      # Notes = this version's section of CHANGELOG.md (not GitHub's "Full Changelog" link)
+      - run: node scripts/release-notes.js "${GITHUB_REF_NAME#v}" > build/release-notes.md
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" build/preprint-updater.xpi build/update.json \
-            --title "Preprint Updater ${GITHUB_REF_NAME#v}" --generate-notes
+            --title "Preprint Updater ${GITHUB_REF_NAME#v}" --notes-file build/release-notes.md
